@@ -48,7 +48,6 @@ public enum LoudnessTarget: String, CaseIterable, Identifiable, Sendable {
 
 /// Which metric is highlighted in the macOS top menu bar.
 public enum MenuBarMetric: String, CaseIterable, Identifiable, Sendable {
-    case momentary = "M"
     case shortTerm = "S"
     case integrated = "I"
     case truePeak = "TP"
@@ -57,7 +56,6 @@ public enum MenuBarMetric: String, CaseIterable, Identifiable, Sendable {
 
     public var displayName: String {
         switch self {
-        case .momentary: return "Momentary (M)"
         case .shortTerm: return "Short-Term (S)"
         case .integrated: return "Integrated (I)"
         case .truePeak: return "True Peak (TP)"
@@ -126,7 +124,6 @@ public struct LoudnessSnapshot: Sendable, Equatable {
 
     public func value(for metric: MenuBarMetric) -> Double {
         switch metric {
-        case .momentary: return momentaryLUFS
         case .shortTerm: return shortTermLUFS
         case .integrated: return integratedLUFS
         case .truePeak: return truePeakDBTP

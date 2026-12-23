@@ -195,25 +195,10 @@ struct MeterPopoverView: View {
         .clipShape(RoundedRectangle(cornerRadius: 11))
     }
 
-    // MARK: - Main Loudness Meters (M / S / I)
+    // MARK: - Main Loudness Meters (S / I)
 
     private var loudnessMetersSection: some View {
         VStack(spacing: 7) {
-            LoudnessRowView(
-                title: "Momentary",
-                badge: "M",
-                subtitle: "400 ms",
-                value: viewModel.snapshot.momentaryLUFS,
-                maxValue: viewModel.snapshot.maxMomentaryLUFS,
-                targetLUFS: viewModel.selectedTarget.targetLUFS,
-                isPinnedToMenuBar: viewModel.menuBarMetric == .momentary,
-                cardSurface: cardSurface,
-                cardSurfaceActive: cardSurfaceActive,
-                cardStroke: cardStroke
-            ) {
-                viewModel.menuBarMetric = .momentary
-            }
-
             LoudnessRowView(
                 title: "Short-Term",
                 badge: "S",
@@ -385,7 +370,6 @@ struct MeterPopoverView: View {
 
     private var historyChartSection: some View {
         let shortTermColor: Color = colorScheme == .dark ? .cyan : .blue
-        let momentaryColor: Color = colorScheme == .dark ? .white.opacity(0.38) : .black.opacity(0.28)
         let gridColor: Color = Color.primary.opacity(0.10)
 
         return VStack(alignment: .leading, spacing: 5) {
@@ -396,7 +380,6 @@ struct MeterPopoverView: View {
                 Spacer()
                 HStack(spacing: 8) {
                     legendDot(color: shortTermColor, label: "S")
-                    legendDot(color: momentaryColor, label: "M")
                     legendDot(color: .green, label: "Target")
                 }
             }
@@ -432,18 +415,6 @@ struct MeterPopoverView: View {
                 guard points.count >= 2 else { return }
                 let stepX = size.width / CGFloat(max(1, 149))
                 let startOffset = CGFloat(max(0, 150 - points.count)) * stepX
-
-                var mPath = Path()
-                var mStarted = false
-                for (i, pt) in points.enumerated() {
-                    if pt.momentary.isFinite && pt.momentary > minDB {
-                        let p = CGPoint(x: startOffset + CGFloat(i) * stepX, y: yFor(pt.momentary))
-                        if !mStarted { mPath.move(to: p); mStarted = true } else { mPath.addLine(to: p) }
-                    } else {
-                        mStarted = false
-                    }
-                }
-                context.stroke(mPath, with: .color(momentaryColor), lineWidth: 1.0)
 
                 var sPath = Path()
                 var sStarted = false

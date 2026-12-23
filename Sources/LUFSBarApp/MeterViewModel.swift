@@ -5,7 +5,6 @@ import LUFSBarCore
 
 struct LoudnessHistoryPoint: Identifiable {
     let id: UInt64
-    let momentary: Double
     let shortTerm: Double
 }
 
@@ -202,7 +201,6 @@ final class MeterViewModel: ObservableObject {
         let report = """
         LUFS Bar Snapshot (\(selectedSource.displayName))
         Target: \(selectedTarget.name) (\(String(format: "%.0f", selectedTarget.targetLUFS)) LUFS)
-        Momentary (M):  \(Self.formatLUFS(s.momentaryLUFS)) LUFS (Max: \(Self.formatLUFS(s.maxMomentaryLUFS)))
         Short-Term (S): \(Self.formatLUFS(s.shortTermLUFS)) LUFS (Max: \(Self.formatLUFS(s.maxShortTermLUFS)))
         Integrated (I): \(Self.formatLUFS(s.integratedLUFS)) LUFS
         LRA:            \(String(format: "%.1f LU", s.loudnessRangeLU))
@@ -269,7 +267,6 @@ final class MeterViewModel: ObservableObject {
             liveHistory.append(
                 LoudnessHistoryPoint(
                     id: historyPointID,
-                    momentary: snap.momentaryLUFS,
                     shortTerm: snap.shortTermLUFS
                 )
             )

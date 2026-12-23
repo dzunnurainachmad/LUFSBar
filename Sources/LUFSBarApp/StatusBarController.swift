@@ -96,7 +96,7 @@ final class StatusBarController: NSObject {
         let fittingSize = hostingView.fittingSize
         let cardSize = NSSize(
             width: max(356, ceil(fittingSize.width)),
-            height: max(420, ceil(fittingSize.height))
+            height: max(340, ceil(fittingSize.height))
         )
         let cornerRadius: CGFloat = 22
         let shadowPad: CGFloat = 20
@@ -358,7 +358,7 @@ final class StatusBarController: NSObject {
         let metric = viewModel.menuBarMetric
         let snap = viewModel.liveSnapshot
         let value = snap.value(for: metric)
-        let barLevelLUFS = snap.momentaryLUFS
+        let barLevelLUFS = snap.shortTermLUFS
         let targetLUFS = viewModel.selectedTarget.targetLUFS
         let isRunning = viewModel.isMonitoring
         let isClipping = viewModel.isTruePeakClipping
